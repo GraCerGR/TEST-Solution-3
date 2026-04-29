@@ -35,7 +35,6 @@ def test_dishes_cards(driver):
 
 def test_dish_page_has_data(driver):
     driver.get(TEST_URL)
-
     wait = WebDriverWait(driver, 10)
 
     link = wait.until(
@@ -45,7 +44,7 @@ def test_dish_page_has_data(driver):
     )
 
     link.click()
-
+    time.sleep(10)
     body_text = wait.until(
         EC.presence_of_element_located((By.TAG_NAME, "body"))
     ).text.lower()
