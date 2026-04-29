@@ -35,13 +35,23 @@ def test_dishes_cards(driver):
 
 def test_dish_page_has_data(driver):
     driver.get(TEST_URL)
-    link = driver.find_element(By.CSS_SELECTOR, ".product-card a[href*='#/dish/']")
+
+    wait = WebDriverWait(driver, 10)
+
+    link = wait.until(
+        EC.presence_of_element_located(
+            (By.CSS_SELECTOR, ".product-card a[href*='#/dish/']")
+        )
+    )
+
     link.click()
-    time.sleep(9)
-    body_text = driver.find_element(By.TAG_NAME, "body").text.lower()
-    assert "undefined" not in body_text, "Есть undefined на странице блюда"
-    assert len(body_text.strip()) > 0, "Нет данных блюда"
-    print("✅ Страница блюда корректна")
+
+    body_text = wait.until(
+        EC.presence_of_element_located((By.TAG_NAME, "body"))
+    ).text.lower()
+
+    assert "undefined" not in body_text
+    assert len(body_text.strip()) > 0
 
 
 def test_filters_and_sorting(driver):
